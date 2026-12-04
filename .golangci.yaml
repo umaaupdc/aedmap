@@ -1,0 +1,61 @@
+version: "2"
+
+linters:
+  default: all
+  disable:
+    - wrapcheck        # doesn't make sense for this project
+    - err113           # doesn't make sense for this project
+    - dupword          # extremely normal in tests and a pretty unnecessary linter
+    - goconst          # unnecessary especially for our parsing code; many false positives
+    - mnd              # unnecessary especially for our parsing code; many false positives
+    - lll              # common sense is much better than these sort of rules
+    - gosmopolitan     # completely normal to have CJK and such in tests
+    - nonamedreturns   # named returns are often good for clarity
+    - wsl              # outdated, use wsl_v5 instead
+    - varnamelen       # it's rather reasonable to have counters like i, even when it spans quite a bit
+    - gocyclo          # cyclomatic metrics aren't that good
+    - cyclop           # cyclomatic metrics aren't that good
+    - gocognit         # too many false positives still
+    - godox            # TODO/etc comments are allowed in our codebase
+    - funlen           # long functions are fine
+    - dogsled          # definitely not an issue, ignoring returns is normal
+    - gomodguard       # deprecated
+    - exhaustruct      # deprecated in favor of exhaustruct_v5
+    - ireturn          # much more noise than info
+    - noinlineerr      # thought about it, inline errors actually make sense
+
+  settings:
+    perfsprint:
+      errorf: false
+    tagliatelle:
+      case:
+        rules:
+          json: snake
+    wrapcheck:
+      ignore-interface-regexps:
+        - ^io\.
+      extra-ignore-sigs:
+        - (io.Reader).Read(
+        - (io.Writer).Write(
+        - (io.Closer).Close(
+
+    depguard:
+      rules:
+        Main:
+          list-mode: strict
+          files:
+            - $all
+          allow:
+            - $gostd
+            - lindenii.org/go
+            - golang.org/x
+
+    revive:
+      rules:
+        - name: error-strings
+          disabled: true
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+

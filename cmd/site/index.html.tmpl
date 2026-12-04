@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>AEDs @ U-M Ann Arbor</title>
+		<link rel="stylesheet" href="leaflet/leaflet.css">
+		<link rel="stylesheet" href="style.css">
+	</head>
+	<body>
+		<h1>AEDs @ U-M Ann Arbor</h1>
+		<p class="warning"><strong>In an emergency, <a href="tel:911">call 911</a>.</strong></p>
+		<p>This page is <em>unofficial</em> and not endorsed by the University.</p>
+		<p>Information adapted from <a href="https://docs.google.com/spreadsheets/d/1rBG2rS_XthhZyXVx1BM641BFtw6P_mDt/htmlview">EHS’s table</a>.</p>
+
+		<noscript>
+			<p>The map and the filter need JavaScript. The full list is below.</p>
+		</noscript>
+
+		<div id="map" hidden></div>
+
+		<nav aria-label="Sections">
+			Jump to:
+			{{- range .Sections}}
+			<a href="#{{.ID}}">{{.Title}}</a>,
+			{{- end}}
+			<a href="#mobile">Mobile units</a>
+		</nav>
+
+		<p class="filter" hidden>
+			<label for="q">Filter</label>
+			<input id="q" type="search" placeholder="building, floor, contact…" aria-describedby="count">
+			<span id="count" role="status"></span>
+		</p>
+		{{- range .Sections}}
+
+		<section id="{{.ID}}" class="campus">
+			<h2>{{.Title}}</h2>
+			<table role="table">
+				<thead role="rowgroup">
+					<tr role="row">
+						<th role="columnheader" scope="col">Building</th>
+						<th role="columnheader" scope="col">Placement</th>
+						<th role="columnheader" scope="col">Contact</th>
+					</tr>
+				</thead>
+				{{- range .Units}}
+				<tbody role="rowgroup" data-b="{{.Building}}">
+					<tr role="row">
+						<td role="cell" data-label="Building">
+							<span class="b">{{.B.Name}}</span>
+							{{- if .B.Address}}<br><span class="addr">{{.B.Address}}{{if ne .B.City "Ann Arbor"}}, {{.B.City}}{{end}}</span>
+							{{- else if ne .B.City "Ann Arbor"}}<br><span class="addr">{{.B.City}}</span>{{end}}
+						</td>
+						<td role="cell" data-label="Placement">{{.Placement}}</td>
+						<td role="cell" data-label="Contact">
+							{{- .Contact}}{{if .Tel}}<br><a href="tel:{{.Tel}}">{{.Phone}}</a>{{end -}}
+						</td>
+					</tr>
+					{{- if or .B.Note .Note}}
+					<tr role="row" class="note">
+						<td role="cell" colspan="3">
+							<span class="vh">Note: </span>
+							{{- if .B.Note}}
+							<p>{{.B.Note}}</p>
+							{{- end}}
+							{{- if .Note}}
+							<p>{{.Note}}</p>
+							{{- end}}
+						</td>
+					</tr>
+					{{- end}}
+				</tbody>
+				{{- end}}
+			</table>
+		</section>
+		{{- end}}
+
+		<section id="mobile" class="campus">
+			<h2>Mobile units</h2>
+			<p>These AEDs are carried in vehicles or kits and are not shown on the map.</p>
+			<table role="table">
+				<thead role="rowgroup">
+					<tr role="row">
+						<th role="columnheader" scope="col">Based at</th>
+						<th role="columnheader" scope="col">Description</th>
+						<th role="columnheader" scope="col">Department</th>
+						<th role="columnheader" scope="col">Contact</th>
+					</tr>
+				</thead>
+				{{- range .Mobile}}
+				<tbody role="rowgroup">
+					<tr role="row">
+						<td role="cell" data-label="Based at">{{.B.Name}}<br><span class="addr">{{.B.Campus}}</span></td>
+						<td role="cell" data-label="Description">{{.Placement}}</td>
+						<td role="cell" data-label="Department">{{.Department}}</td>
+						<td role="cell" data-label="Contact">
+							{{- .Contact}}{{if .Tel}}<br><a href="tel:{{.Tel}}">{{.Phone}}</a>{{end -}}
+						</td>
+					</tr>
+					{{- if .Note}}
+					<tr role="row" class="note">
+						<td role="cell" colspan="4">
+							<span class="vh">Note: </span>
+							<p>{{.Note}}</p>
+						</td>
+					</tr>
+					{{- end}}
+				</tbody>
+				{{- end}}
+			</table>
+		</section>
+
+		<script id="data" type="application/json">{{.JSON}}</script>
+		<script src="leaflet/leaflet.js"></script>
+		<script src="app.js"></script>
+	</body>
+</html>

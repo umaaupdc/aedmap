@@ -1,0 +1,159 @@
+body {
+	font: 15px/1.45 sans-serif;
+	margin: 8px auto;
+	padding: 0 8px;
+	max-width: 1200px;
+	color: #111;
+}
+
+h1 {
+	font-size: 1.35em;
+	margin: 0 0 4px;
+}
+
+h2 {
+	font-size: 1.15em;
+	margin: 20px 0 4px;
+}
+
+p {
+	margin: 4px 0;
+}
+
+a {
+	color: #0645ad;
+}
+
+nav,
+.filter {
+	margin: 8px 0;
+}
+
+#q {
+	font: inherit;
+	padding: 2px 4px;
+	width: 20em;
+	max-width: 100%;
+}
+
+#map {
+	height: 60vh;
+	border: 1px solid #888;
+}
+
+.warning,
+.warning a {
+	color: #c00;
+}
+
+table {
+	border-collapse: collapse;
+	width: 100%;
+}
+
+th,
+td {
+	padding: 6px 8px;
+	text-align: left;
+	vertical-align: top;
+}
+
+th {
+	background: #ddd;
+	position: sticky;
+	top: 0;
+	z-index: 1;
+}
+
+table:not(.filtered) tbody:nth-of-type(even),
+tbody.alt {
+	background: #f0f0f0;
+}
+
+.addr {
+	color: #444;
+}
+
+tr.note td {
+	padding-top: 0;
+	color: #7a3d00;
+	font-size: 0.93em;
+}
+
+tr.note p {
+	margin: 0;
+}
+
+.vh {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media (max-width: 40em) {
+	#map {
+		height: 45vh;
+	}
+
+	table,
+	thead,
+	tbody,
+	tr,
+	th,
+	td {
+		display: block;
+	}
+
+	thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	tbody {
+		padding: 4px 0;
+	}
+
+	td {
+		padding: 1px 8px;
+	}
+
+	td[data-label]::before {
+		content: attr(data-label) ": ";
+		font-weight: bold;
+	}
+
+	tr.note td {
+		padding-top: 2px;
+	}
+}
+
+.leaflet-container {
+	font: inherit;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip,
+.leaflet-bar,
+.leaflet-bar a {
+	border-radius: 0;
+}
+
+.leaflet-popup-content {
+	margin: 6px 8px;
+}
+
+.leaflet-popup-content ul {
+	margin: 2px 0;
+	padding-left: 16px;
+}
+
+.leaflet-popup-content .note {
+	margin: 2px 0 0;
+	color: #7a3d00;
+}
